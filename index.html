@@ -9,6 +9,61 @@
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <header class="header">
+        <h1 class="logo">weather-ok.</h1>
 
+        <button id="refresh-button" type="button">
+            Обновить
+        </button>
+    </header>
+
+    <main class="container">
+        <nav class="cities" aria-label="Список городов">
+            <div id="city-list"></div>
+
+            <button id="add-city-button" type="button">
+                + Добавить город
+            </button>
+        </nav>
+
+        <section class="weather">
+            <h2 id="location-title">
+                Текущее местоположение
+            </h2>
+
+            <p id="status-message" role="status"></p>
+
+            <div id="forecast" class="forecast"></div>
+        </section>
+    </main>
+
+    <dialog id="city-dialog">
+        <form id="city-form">
+            <h2>Добавить город</h2>
+
+            <label for="city-input">Название города</label>
+
+            <input
+                id="city-input"
+                type="text"
+                placeholder="Введите город"
+                autocomplete="off"
+                required
+            >
+
+            <div id="city-suggestions"></div>
+            <p id="city-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button id="cancel-button" type="button">
+                    Отмена
+                </button>
+
+                <button type="submit">
+                    Добавить
+                </button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>
