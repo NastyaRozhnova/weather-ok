@@ -100,3 +100,55 @@ button {
     font-weight: 500;
     letter-spacing: -1px;
 }
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.weather-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.weather-date {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.weather-day {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.weather-temperature {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -3px;
+}
+
+.weather-description {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
