@@ -152,3 +152,45 @@ button {
     border-top: 1px solid var(--border);
     font-size: 14px;
 }
+
+.weather-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    margin: 24px 0;
+}
+
+.weather-circle {
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+}
+
+.weather-visual.sunny .weather-circle {
+    background-color: var(--sunny);
+}
+
+.weather-visual.rainy .weather-circle {
+    background-color: var(--rainy);
+}
+
+.weather-visual.cloudy .weather-circle {
+    background-color: var(--cloudy);
+}
+
+.weather-visual.stormy .weather-circle {
+    background-color: var(--stormy);
+}
+
+.weather-visual.snowy .weather-circle {
+    background-color: var(--snowy);
+}
+
+.weather-visual .weather-temperature {
+    position: relative;
+    z-index: 1;
+}
