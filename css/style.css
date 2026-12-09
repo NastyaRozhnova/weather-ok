@@ -194,3 +194,80 @@ button {
     position: relative;
     z-index: 1;
 }
+
+.weather-visual::before,
+.weather-visual::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.weather-visual.sunny::before {
+    width: 150px;
+    height: 150px;
+    border: 2px dashed var(--sunny);
+    border-radius: 50%;
+}
+
+.weather-visual.cloudy::before,
+.weather-visual.cloudy::after {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+}
+
+.weather-visual.cloudy::before {
+    width: 70px;
+    height: 22px;
+    top: 24px;
+    left: 0;
+}
+
+.weather-visual.cloudy::after {
+    width: 50px;
+    height: 16px;
+    bottom: 20px;
+    right: 0;
+}
+
+.weather-visual.rainy::before {
+    width: 2px;
+    height: 24px;
+    background-color: #789eb8;
+    top: 0;
+    left: 24px;
+    box-shadow: 12px 10px #789eb8,
+                100px 100px #789eb8,
+                112px 86px #789eb8;
+    transform: rotate(12deg);
+}
+
+.weather-visual.snowy::before,
+.weather-visual.snowy::after {
+    content: "✳";
+    color: #91aab9;
+    font-size: 24px;
+}
+
+.weather-visual.snowy::before {
+    top: 8px;
+    left: 12px;
+}
+
+.weather-visual.snowy::after {
+    bottom: 8px;
+    right: 12px;
+}
+
+.weather-visual.stormy::before {
+    content: "ϟ";
+    font-size: 48px;
+    color: #82749f;
+    right: 0;
+    bottom: 0;
+}
+
+.weather-visual .weather-temperature {
+    z-index: 2;
+}
