@@ -271,3 +271,76 @@ button {
 .weather-visual .weather-temperature {
     z-index: 2;
 }
+
+#city-dialog {
+    width: 400px;
+    max-width: calc(100% - 32px);
+    padding: 28px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+#city-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+#city-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#city-form h2 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -1px;
+}
+
+#city-form label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+#city-input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#city-input:focus {
+    outline: 2px solid var(--rainy);
+}
+
+#city-error {
+    color: #b94a48;
+    font-size: 14px;
+}
+
+#city-error:empty,
+#city-suggestions:empty {
+    display: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-actions button {
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background-color: transparent;
+}
+
+.form-actions button[type="submit"] {
+    background-color: var(--text);
+    color: var(--surface);
+}
