@@ -125,6 +125,7 @@ button {
 }
 
 .weather-day {
+    margin: 8px 0 0;
     font-size: 20px;
     font-weight: 500;
 }
@@ -132,7 +133,8 @@ button {
 .weather-temperature {
     font-size: 48px;
     font-weight: 600;
-    letter-spacing: -3px;
+    letter-spacing: 0;
+    line-height: 1;
 }
 
 .weather-description {
@@ -160,7 +162,7 @@ button {
     justify-content: center;
     width: 160px;
     height: 160px;
-    margin: 24px 0;
+    margin: 12px 0;
 }
 
 .weather-circle {
