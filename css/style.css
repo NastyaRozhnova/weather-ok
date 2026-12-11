@@ -347,3 +347,60 @@ button {
     background-color: var(--text);
     color: var(--surface);
 }
+
+@media (max-width: 900px) {
+    .container {
+        padding: 24px;
+    }
+
+    .forecast {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .weather-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 20px 16px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .container {
+        padding: 20px 16px;
+    }
+
+    .cities {
+        margin-bottom: 24px;
+    }
+
+    #location-title {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+
+    .forecast {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-card {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .weather-details {
+        flex-wrap: wrap;
+    }
+
+    #city-dialog {
+        padding: 20px;
+    }
+}
