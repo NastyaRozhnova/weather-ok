@@ -91,3 +91,15 @@ function createWeatherCard(data, index) {
 
     return card;
 }
+
+function renderForecast(data) {
+    const forecast = document.getElementById("forecast");
+
+    forecast.replaceChildren();
+
+    data.daily.time.forEach((date, index) => {
+        const card = createWeatherCard(data, index);
+
+        forecast.append(card);
+    });
+}
