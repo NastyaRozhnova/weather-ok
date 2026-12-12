@@ -119,24 +119,30 @@ function getCurrentLocation() {
     });
 }
 
-async function initializeWeather() {
+function setStatus(message = "", type = "") {
     const status = document.getElementById("status-message");
+
+    status.textContent = message;
+    status.className = type;
+}
+
+async function initializeWeather() {
     const dialog = document.getElementById("city-dialog");
 
-    status.textContent = "Определяем местоположение...";
+    setStatus("Определяем местоположение...", "loading");
 
     let coords;
 
     try {
         coords = await getCurrentLocation();
     } catch {
-        status.textContent = "Укажите город вручную";
+        setStatus("Укажите город вручную", "error");
         dialog.showModal();
         return;
     }
 
     try {
-        status.textContent = "Загружаем прогноз...";
+        setStatus("Загружаем прогноз...", "loading");
 
         const data = await getWeather(
             coords.latitude,
@@ -145,9 +151,9 @@ async function initializeWeather() {
 
         renderForecast(data);
 
-        status.textContent = "";
+        setStatus();
     } catch {
-        status.textContent = "Не удалось загрузить прогноз погоды";
+        setStatus("Не удалось загрузить прогноз погоды", "error");
     }
 }
 
