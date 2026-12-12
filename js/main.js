@@ -103,3 +103,52 @@ function renderForecast(data) {
         forecast.append(card);
     });
 }
+
+function getCurrentLocation() {
+    return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+            reject(new Error("Геолокация недоступна"));
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            position => resolve(position.coords),
+            reject,
+            { timeout: 10000 }
+        );
+    });
+}
+
+async function initializeWeather() {
+    const status = document.getElementById("status-message");
+    const dialog = document.getElementById("city-dialog");
+
+    status.textContent = "Определяем местоположение...";
+
+    let coords;
+
+    try {
+        coords = await getCurrentLocation();
+    } catch {
+        status.textContent = "Укажите город вручную";
+        dialog.showModal();
+        return;
+    }
+
+    try {
+        status.textContent = "Загружаем прогноз...";
+
+        const data = await getWeather(
+            coords.latitude,
+            coords.longitude
+        );
+
+        renderForecast(data);
+
+        status.textContent = "";
+    } catch {
+        status.textContent = "Не удалось загрузить прогноз погоды";
+    }
+}
+
+initializeWeather();
