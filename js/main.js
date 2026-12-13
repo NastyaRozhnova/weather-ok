@@ -126,9 +126,25 @@ function setStatus(message = "", type = "") {
     status.className = type;
 }
 
-async function initializeWeather() {
+function openCityDialog() {
     const dialog = document.getElementById("city-dialog");
 
+    if (dialog.open) {
+        return;
+    }
+
+    document.getElementById("city-form").reset();
+    document.getElementById("city-error").textContent = "";
+    document.getElementById("city-suggestions").replaceChildren();
+
+    dialog.showModal();
+}
+
+function closeCityDialog() {
+    document.getElementById("city-dialog").close();
+}
+
+async function initializeWeather() {
     setStatus("Определяем местоположение...", "loading");
 
     let coords;
@@ -137,7 +153,7 @@ async function initializeWeather() {
         coords = await getCurrentLocation();
     } catch {
         setStatus("Укажите город вручную", "error");
-        dialog.showModal();
+        openCityDialog();
         return;
     }
 
@@ -156,5 +172,16 @@ async function initializeWeather() {
         setStatus("Не удалось загрузить прогноз погоды", "error");
     }
 }
+
+document.getElementById("add-city-button")
+    .addEventListener("click", openCityDialog);
+
+document.getElementById("cancel-button")
+    .addEventListener("click", closeCityDialog);
+
+document.getElementById("city-form")
+    .addEventListener("submit", event => {
+        event.preventDefault();
+    });
 
 initializeWeather();
