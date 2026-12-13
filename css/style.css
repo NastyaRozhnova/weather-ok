@@ -442,3 +442,29 @@ button {
         transform: rotate(360deg);
     }
 }
+
+#city-suggestions {
+    display: flex;
+    flex-direction: column;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.city-suggestion {
+    padding: 12px;
+    background-color: var(--surface);
+    border: none;
+    text-align: left;
+    font-size: 14px;
+}
+
+.city-suggestion:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+}
+
+.city-suggestion:hover,
+.city-suggestion:focus-visible {
+    background-color: var(--background);
+}

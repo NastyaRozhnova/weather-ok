@@ -1,3 +1,7 @@
+let selectedCity = null;
+let citySearchTimer;
+let citySearchId = 0;
+
 function createElement(tag, className, text = "") {
     const element = document.createElement(tag);
     element.className = className;
@@ -137,11 +141,88 @@ function openCityDialog() {
     document.getElementById("city-error").textContent = "";
     document.getElementById("city-suggestions").replaceChildren();
 
+    selectedCity = null;
+    clearTimeout(citySearchTimer);
+    citySearchId++;
+
     dialog.showModal();
 }
 
 function closeCityDialog() {
     document.getElementById("city-dialog").close();
+}
+
+function renderCitySuggestions(cities) {
+    const suggestions = document.getElementById("city-suggestions");
+    const input = document.getElementById("city-input");
+
+    suggestions.replaceChildren();
+
+    cities.forEach(city => {
+        const label = [city.name, city.admin1, city.country]
+            .filter(Boolean)
+            .join(", ");
+
+        const button = createElement(
+            "button",
+            "city-suggestion",
+            label
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+            selectedCity = city;
+            input.value = label;
+            suggestions.replaceChildren();
+        });
+
+        suggestions.append(button);
+    });
+}
+
+function handleCityInput(event) {
+    const query = event.target.value.trim();
+    const suggestions = document.getElementById("city-suggestions");
+    const error = document.getElementById("city-error");
+    const dialog = document.getElementById("city-dialog");
+
+    selectedCity = null;
+    suggestions.replaceChildren();
+    error.textContent = "";
+
+    clearTimeout(citySearchTimer);
+
+    const searchId = ++citySearchId;
+
+    if (query.length < 2) {
+        return;
+    }
+
+    citySearchTimer = setTimeout(async () => {
+        if (!dialog.open) {
+            return;
+        }
+
+        try {
+            const cities = await searchCities(query);
+
+            if (searchId !== citySearchId || !dialog.open) {
+                return;
+            }
+
+            if (cities.length === 0) {
+                error.textContent = "Город не найден";
+                return;
+            }
+
+            renderCitySuggestions(cities);
+        } catch {
+            if (searchId === citySearchId && dialog.open) {
+                error.textContent = "Не удалось выполнить поиск";
+            }
+        }
+    }, 350);
 }
 
 async function initializeWeather() {
@@ -183,5 +264,8 @@ document.getElementById("city-form")
     .addEventListener("submit", event => {
         event.preventDefault();
     });
+
+document.getElementById("city-input")
+    .addEventListener("input", handleCityInput);
 
 initializeWeather();
