@@ -468,3 +468,43 @@ button {
 .city-suggestion:focus-visible {
     background-color: var(--background);
 }
+
+.city-item {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.city-button {
+    min-width: 0;
+    padding: 10px 16px;
+    background-color: transparent;
+    border: none;
+    overflow-wrap: anywhere;
+}
+
+.city-button:hover {
+    background-color: var(--surface);
+}
+
+.city-button.active {
+    background-color: var(--text);
+    color: var(--surface);
+}
+
+.city-remove {
+    align-self: stretch;
+    padding: 8px 12px;
+    background-color: transparent;
+    border: none;
+    border-left: 1px solid var(--border);
+    font-size: 18px;
+}
+
+.city-remove:hover {
+    background-color: #f5e1e1;
+    color: #a64444;
+}

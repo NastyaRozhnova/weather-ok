@@ -1,6 +1,9 @@
 let selectedCity = null;
 let citySearchTimer;
 let citySearchId = 0;
+const locations = [];
+let activeLocation = null;
+let weatherRequestId = 0;
 
 function createElement(tag, className, text = "") {
     const element = document.createElement(tag);
@@ -225,6 +228,109 @@ function handleCityInput(event) {
     }, 350);
 }
 
+function renderLocationList() {
+    const list = document.getElementById("city-list");
+
+    list.replaceChildren();
+
+    locations.forEach(location => {
+        const item = createElement("div", "city-item");
+
+        const button = createElement(
+            "button",
+            "city-button",
+            location.name
+        );
+
+        button.type = "button";
+
+        if (activeLocation?.id === location.id) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+            loadLocation(location);
+        });
+
+        const removeButton = createElement(
+            "button",
+            "city-remove",
+            "×"
+        );
+
+        removeButton.type = "button";
+        removeButton.setAttribute(
+            "aria-label",
+            `Удалить ${location.name}`
+        );
+
+        removeButton.addEventListener("click", () => {
+            removeLocation(location.id);
+        });
+
+        item.append(button, removeButton);
+        list.append(item);
+    });
+}
+
+function removeLocation(id) {
+    const index = locations.findIndex(location => location.id === id);
+
+    if (index === -1) {
+        return;
+    }
+
+    locations.splice(index, 1);
+
+    if (activeLocation?.id === id) {
+        if (locations.length > 0) {
+            loadLocation(locations[0]);
+        } else {
+            activeLocation = null;
+            weatherRequestId++;
+
+            document.getElementById("forecast").replaceChildren();
+            document.getElementById("location-title").textContent =
+                "Выберите город";
+
+            setStatus("Добавьте город для получения прогноза");
+            renderLocationList();
+        }
+    } else {
+        renderLocationList();
+    }
+}
+
+async function loadLocation(location) {
+    activeLocation = location;
+    renderLocationList();
+
+    const requestId = ++weatherRequestId;
+
+    document.getElementById("location-title").textContent = location.name;
+    document.getElementById("forecast").replaceChildren();
+
+    setStatus("Загружаем прогноз...", "loading");
+
+    try {
+        const data = await getWeather(
+            location.latitude,
+            location.longitude
+        );
+
+        if (requestId !== weatherRequestId) {
+            return;
+        }
+
+        renderForecast(data);
+        setStatus();
+    } catch {
+        if (requestId === weatherRequestId) {
+            setStatus("Не удалось загрузить прогноз погоды", "error");
+        }
+    }
+}
+
 async function initializeWeather() {
     setStatus("Определяем местоположение...", "loading");
 
@@ -233,25 +339,28 @@ async function initializeWeather() {
     try {
         coords = await getCurrentLocation();
     } catch {
-        setStatus("Укажите город вручную", "error");
-        openCityDialog();
+        if (!activeLocation) {
+            setStatus("Укажите город вручную", "error");
+            openCityDialog();
+        }
+
         return;
     }
 
-    try {
-        setStatus("Загружаем прогноз...", "loading");
-
-        const data = await getWeather(
-            coords.latitude,
-            coords.longitude
-        );
-
-        renderForecast(data);
-
-        setStatus();
-    } catch {
-        setStatus("Не удалось загрузить прогноз погоды", "error");
+    if (activeLocation) {
+        return;
     }
+
+    const location = {
+        id: "current-location",
+        name: "Текущее местоположение",
+        latitude: coords.latitude,
+        longitude: coords.longitude
+    };
+
+    locations.push(location);
+
+    await loadLocation(location);
 }
 
 document.getElementById("add-city-button")
@@ -263,6 +372,34 @@ document.getElementById("cancel-button")
 document.getElementById("city-form")
     .addEventListener("submit", event => {
         event.preventDefault();
+
+        const error = document.getElementById("city-error");
+
+        if (!selectedCity) {
+            error.textContent = "Выберите город из списка";
+            return;
+        }
+
+        const location = {
+            id: String(selectedCity.id),
+            name: [...new Set([
+                selectedCity.name,
+                selectedCity.admin1,
+                selectedCity.country
+            ].filter(Boolean))].join(", "),
+            latitude: selectedCity.latitude,
+            longitude: selectedCity.longitude
+        };
+
+        if (locations.some(city => city.id === location.id)) {
+            error.textContent = "Этот город уже добавлен";
+            return;
+        }
+
+        locations.push(location);
+
+        closeCityDialog();
+        loadLocation(location);
     });
 
 document.getElementById("city-input")
