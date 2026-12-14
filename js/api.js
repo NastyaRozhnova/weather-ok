@@ -5,7 +5,7 @@ async function getWeather(latitude, longitude) {
         current: "temperature_2m,weather_code",
         daily: "weather_code,temperature_2m_max,temperature_2m_min",
         timezone: "auto",
-        forecast_days: 3
+        forecast_days: 7
     });
 
     const response = await fetch(

@@ -103,9 +103,16 @@ button {
 
 .forecast {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 40px) / 3);
     gap: 20px;
     margin-top: 24px;
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
 }
 
 .weather-card {
@@ -117,6 +124,7 @@ button {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 20px;
+    scroll-snap-align: start;
 }
 
 .weather-date {
@@ -354,7 +362,7 @@ button {
     }
 
     .forecast {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-columns: calc((100% - 16px) / 2);
         gap: 16px;
     }
 
@@ -387,13 +395,14 @@ button {
     }
 
     .forecast {
-        grid-template-columns: 1fr;
+        grid-auto-columns: 85%;
+        gap: 12px;
     }
 
     .weather-card {
         width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
+        min-height: clamp(380px, 56svh, 560px);
+        padding: 24px 20px;
     }
 
     .weather-details {
@@ -402,6 +411,22 @@ button {
 
     #city-dialog {
         padding: 20px;
+    }
+
+    .weather-visual {
+    width: 180px;
+    height: 180px;
+    margin: auto 0;
+    flex-shrink: 0;
+    }
+
+    .weather-circle {
+        width: 148px;
+        height: 148px;
+    }
+
+    .weather-temperature {
+        font-size: 56px;
     }
 }
 
@@ -507,4 +532,42 @@ button {
 .city-remove:hover {
     background-color: #f5e1e1;
     color: #a64444;
+}
+
+.forecast-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.forecast-controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.forecast-controls button {
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 20px;
+    transition: background-color 0.2s;
+}
+
+.forecast-controls button:hover:not(:disabled) {
+    background-color: var(--surface);
+}
+
+.forecast-controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .forecast-controls {
+        display: none;
+    }
 }

@@ -99,6 +99,37 @@ function createWeatherCard(data, index) {
     return card;
 }
 
+function scrollForecast(direction) {
+    const forecast = document.getElementById("forecast");
+    const card = forecast.querySelector(".weather-card");
+
+    if (!card) {
+        return;
+    }
+
+    const gap = parseFloat(
+        getComputedStyle(forecast).columnGap
+    );
+
+    const distance = card.getBoundingClientRect().width + gap;
+
+    forecast.scrollBy({
+        left: distance * direction,
+        behavior: "smooth"
+    });
+}
+
+function updateForecastControls() {
+    const forecast = document.getElementById("forecast");
+
+    document.getElementById("prev-day").disabled =
+        forecast.scrollLeft <= 1;
+
+    document.getElementById("next-day").disabled =
+        forecast.scrollLeft + forecast.clientWidth >=
+        forecast.scrollWidth - 1;
+}
+
 function renderForecast(data) {
     const forecast = document.getElementById("forecast");
 
@@ -109,6 +140,9 @@ function renderForecast(data) {
 
         forecast.append(card);
     });
+
+    forecast.scrollLeft = 0;
+    updateForecastControls();
 }
 
 function getCurrentLocation() {
@@ -301,6 +335,7 @@ function removeLocation(id) {
     }
 
     saveState(locations, activeLocation);
+    updateForecastControls();
 }
 
 async function loadLocation(location) {
@@ -332,6 +367,8 @@ async function loadLocation(location) {
             setStatus("Не удалось загрузить прогноз погоды", "error");
         }
     }
+
+    updateForecastControls();
 }
 
 async function initializeWeather() {
@@ -439,5 +476,16 @@ document.getElementById("refresh-button")
             openCityDialog();
         }
     });
+
+document.getElementById("prev-day")
+    .addEventListener("click", () => scrollForecast(-1));
+
+document.getElementById("next-day")
+    .addEventListener("click", () => scrollForecast(1));
+
+document.getElementById("forecast")
+    .addEventListener("scroll", updateForecastControls);
+
+window.addEventListener("resize", updateForecastControls);
 
 initializeWeather();
