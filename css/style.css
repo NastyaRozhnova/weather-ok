@@ -276,9 +276,10 @@ button {
 
 .weather-visual.snowy::before,
 .weather-visual.snowy::after {
-    content: "✳";
+    content: "\2733\FE0E";
     color: #91aab9;
     font-size: 24px;
+    font-family: Arial, sans-serif;
 }
 
 .weather-visual.snowy::before {
