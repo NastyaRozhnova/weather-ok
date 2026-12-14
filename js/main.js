@@ -299,11 +299,14 @@ function removeLocation(id) {
     } else {
         renderLocationList();
     }
+
+    saveState(locations, activeLocation);
 }
 
 async function loadLocation(location) {
     activeLocation = location;
     renderLocationList();
+    saveState(locations, activeLocation);
 
     const requestId = ++weatherRequestId;
 
@@ -332,14 +335,37 @@ async function loadLocation(location) {
 }
 
 async function initializeWeather() {
+    const savedState = loadState();
+
+    if (savedState) {
+        locations.push(...savedState.locations);
+
+        if (locations.length > 0) {
+            const location = locations.find(
+                city => city.id === savedState.activeId
+            ) ?? locations[0];
+
+            await loadLocation(location);
+        } else {
+            document.getElementById("location-title").textContent =
+                "Выберите город";
+
+            setStatus("Добавьте город для получения прогноза");
+            openCityDialog();
+        }
+
+        return;
+    }
+
     setStatus("Определяем местоположение...", "loading");
 
+    const initialRequestId = weatherRequestId;
     let coords;
 
     try {
         coords = await getCurrentLocation();
     } catch {
-        if (!activeLocation) {
+        if (initialRequestId === weatherRequestId) {
             setStatus("Укажите город вручную", "error");
             openCityDialog();
         }
@@ -347,7 +373,7 @@ async function initializeWeather() {
         return;
     }
 
-    if (activeLocation) {
+    if (initialRequestId !== weatherRequestId) {
         return;
     }
 
@@ -404,5 +430,14 @@ document.getElementById("city-form")
 
 document.getElementById("city-input")
     .addEventListener("input", handleCityInput);
+
+document.getElementById("refresh-button")
+    .addEventListener("click", () => {
+        if (activeLocation) {
+            loadLocation(activeLocation);
+        } else {
+            openCityDialog();
+        }
+    });
 
 initializeWeather();
