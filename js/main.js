@@ -135,7 +135,7 @@ function renderForecast(data) {
 
     forecast.replaceChildren();
 
-    data.daily.time.forEach((date, index) => {
+    data.daily.time.forEach((_, index) => {
         const card = createWeatherCard(data, index);
 
         forecast.append(card);
@@ -196,9 +196,11 @@ function renderCitySuggestions(cities) {
     suggestions.replaceChildren();
 
     cities.forEach(city => {
-        const label = [city.name, city.admin1, city.country]
-            .filter(Boolean)
-            .join(", ");
+        const label = [...new Set([
+            city.name,
+            city.admin1,
+            city.country
+        ].filter(Boolean))].join(", ");
 
         const button = createElement(
             "button",
@@ -324,6 +326,7 @@ function removeLocation(id) {
             weatherRequestId++;
 
             document.getElementById("forecast").replaceChildren();
+            updateForecastControls();
             document.getElementById("location-title").textContent =
                 "Выберите город";
 
