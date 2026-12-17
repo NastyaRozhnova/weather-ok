@@ -45,7 +45,8 @@
 weather-ok/
 ├── css/
 │   └── style.css
-├── favicon.svg
+├── img/
+│  └── favicon.svg
 ├── js/
 │   ├── api.js
 │   ├── data.js
